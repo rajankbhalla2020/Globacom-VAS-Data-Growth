@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glo Data Options</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f7f6;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 420px;
+        margin: auto;
+        background: #ffffff;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .logo img {
+        width: 120px;
+    }
+
+    h2 {
+        color: #006b3f;
+        font-weight: bold;
+        text-align: center;
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    /* Tabs */
+    .tabs {
+        display: flex;
+        margin-top: 20px;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .tab {
+        flex: 1;
+        text-align: center;
+        padding: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #666;
+        background: #f2f2f2;
+    }
+
+    .tab.active {
+        background: #ffffff;
+        color: #006b3f;
+        border-bottom: 3px solid #006b3f;
+    }
+
+    .section {
+        margin-top: 20px;
+    }
+
+    label {
+        display: block;
+        margin: 10px 0;
+        font-size: 15px;
+    }
+
+    select, input[type="text"], input[type="button"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    input[type="button"] {
+        background: #006b3f;
+        color: #ffffff;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    input[type="button"]:hover {
+        background: #005633;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .success {
+        margin-top: 20px;
+        padding: 12px;
+        background: #e6f4ea;
+        color: #006b3f;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    /* Footer */
+    .footer {
+        margin-top: auto;
+        text-align: center;
+        font-weight: bold;
+        color: #006b3f;
+        padding-top: 20px;
+        font-size: 13px;
+    }
+</style>
+
+<script>
+    function showTab(tab) {
+        document.getElementById("borrowTab").classList.remove("active");
+        document.getElementById("buyTab").classList.remove("active");
+        document.getElementById("borrowSection").classList.add("hidden");
+        document.getElementById("buySection").classList.add("hidden");
+        document.getElementById("bankSection").classList.add("hidden");
+        document.getElementById("cardSection").classList.add("hidden");
+        document.getElementById("successMsg").classList.add("hidden");
+
+        if (tab === 'borrow') {
+            document.getElementById("borrowTab").classList.add("active");
+            document.getElementById("borrowSection").classList.remove("hidden");
+        } else {
+            document.getElementById("buyTab").classList.add("active");
+            document.getElementById("buySection").classList.remove("hidden");
+        }
+    }
+
+    function borrowSelected() {
+        document.getElementById("successMsg").classList.remove("hidden");
+    }
+
+    function buySelected() {
+        document.getElementById("bankSection").classList.remove("hidden");
+    }
+
+    function bankSelected() {
+        document.getElementById("cardSection").classList.remove("hidden");
+    }
+
+    function submitPayment() {
+        document.getElementById("successMsg").classList.remove("hidden");
+    }
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Glo Logo -->
+    <div class="logo">
+        <img src="glo_logo.png" alt="Glo Logo">
+    </div>
+
+    <!-- Heading -->
+    <h2>
+        Dear customer, your data is finished/expired, don’t worry,
+        you can either take data loan or buy data
+    </h2>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div id="borrowTab" class="tab active" onclick="showTab('borrow')">
+            Borrow Data
+        </div>
+        <div id="buyTab" class="tab" onclick="showTab('buy')">
+            Buy Data
+        </div>
+    </div>
+
+    <!-- Borrow Data Section -->
+    <div id="borrowSection" class="section">
+        <label>
+            <input type="radio" name="borrowPack" onclick="borrowSelected()"> 500 Naira Data Pack
+        </label>
+        <label>
+            <input type="radio" name="borrowPack" onclick="borrowSelected()"> 300 Naira Data Pack
+        </label>
+        <label>
+            <input type="radio" name="borrowPack" onclick="borrowSelected()"> 200 Naira Data Pack
+        </label>
+    </div>
+
+    <!-- Buy Data Section -->
+    <div id="buySection" class="section hidden">
+        <label>
+            <input type="radio" name="buyPack" onclick="buySelected()"> 500 Naira Data Pack
+        </label>
+        <label>
+            <input type="radio" name="buyPack" onclick="buySelected()"> 300 Naira Data Pack
+        </label>
+        <label>
+            <input type="radio" name="buyPack" onclick="buySelected()"> 200 Naira Data Pack
+        </label>
+    </div>
+
+    <!-- Bank Selection -->
+    <div id="bankSection" class="section hidden">
+        <select onchange="bankSelected()">
+            <option value="">Select your bank</option>
+            <option>Sterling Bank</option>
+            <option>GT Bank</option>
+            <option>Standard Bank</option>
+            <option>FCMB Bank</option>
+        </select>
+    </div>
+
+    <!-- Dummy Card Details -->
+    <div id="cardSection" class="section hidden">
+        <input type="text" placeholder="Card Number (Dummy)">
+        <input type="text" placeholder="Expiry Date (MM/YY)">
+        <input type="text" placeholder="CVV">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="button" value="Submit Payment" onclick="submitPayment()">
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMsg" class="success hidden">
+        Your request has been accepted, we will process your request
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Glo VAS Unit Initiative to enhance Data Revenue 2026
+    </div>
+
+</div>
+
+</body>
+</html>
